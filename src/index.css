@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F7F7FC] text-[#17172B] dark:bg-[#0D0F1A] dark:text-[#F4F3FF];
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-600 dark:outline-[#9B8CFF];
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/85 backdrop-blur-xl border border-white/80 shadow-soft dark:bg-[#171A2B]/85 dark:border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-lg border border-slate-200/70 shadow-soft transition-all duration-300 dark:bg-[#171A2B]/90 dark:border-white/10;
+  }
+
+  .glass-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-float hover:border-primary-200/80 dark:hover:border-[#9B8CFF]/45 dark:hover:bg-[#20243A]/95;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#635BDB] via-[#8B5CF6] to-[#A78BFA] dark:from-[#9B8CFF] dark:via-[#B39CFF] dark:to-[#C4B5FD] bg-clip-text text-transparent;
+  }
+
+  .brand-btn-gradient {
+    background: linear-gradient(135deg, #635BDB 0%, #8B5CF6 100%);
+  }
+
+  .dark .brand-btn-gradient {
+    background: linear-gradient(135deg, #7C6DF2 0%, #9B8CFF 100%);
+  }
+
+  .brand-btn-gradient:hover {
+    background: linear-gradient(135deg, #5349C7 0%, #7C3AED 100%);
+  }
+
+  .dark .brand-btn-gradient:hover {
+    background: linear-gradient(135deg, #6E5EE8 0%, #8B7AFF 100%);
+  }
+
+  .progress-gradient {
+    background: linear-gradient(90deg, #635BDB 0%, #8B5CF6 60%, #A78BFA 100%);
+  }
+
+  .dark .progress-gradient {
+    background: linear-gradient(90deg, #7C6DF2 0%, #9B8CFF 55%, #C4B5FD 100%);
+  }
+}
+
+/* Keyframes */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 7.5s ease-in-out 0.8s infinite;
+}
+
+.animate-orb {
+  animation: orb-drift 16s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orb-drift 20s ease-in-out infinite reverse;
+}
+
+.animate-fade-up {
+  animation: fade-slide-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-progress-bar {
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-orb,
+  .animate-orb-reverse,
+  .animate-fade-up,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  .animate-progress-bar {
+    transition: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/80 dark:bg-slate-700/80 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-400/70 dark:bg-primary-500/70;
+}
+
+/* React Flow visual overrides */
+.react-flow__node {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.react-flow__controls {
+  @apply shadow-card border border-slate-200/80 rounded-2xl overflow-hidden bg-white/90 backdrop-blur-md;
+}
+
+.dark .react-flow__controls {
+  background-color: rgba(23, 26, 43, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.react-flow__controls-button {
+  @apply bg-transparent border-slate-200/60 text-slate-600 hover:bg-primary-50 hover:text-primary-600;
+}
+
+.dark .react-flow__controls-button {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #F4F3FF !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background-color: #20243A !important;
+  color: #9B8CFF !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.dark .react-flow__attribution {
+  background-color: rgba(23, 26, 43, 0.75) !important;
+  color: #A2A1B8 !important;
+  border-top-left-radius: 8px;
+}
+
+.dark .react-flow__attribution a {
+  color: #C4B5FD !important;
+}
+
+.react-flow__minimap {
+  @apply rounded-2xl overflow-hidden border border-slate-200/80 bg-white/90 backdrop-blur-md shadow-card dark:border-white/15 dark:bg-[#171A2B]/90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,77 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#F1F0FE',
+          100: '#E5E3FD',
+          200: '#CECAFB',
+          300: '#B0A9F8',
+          400: '#8E85F2',
+          500: '#746AE6',
+          600: '#635BDB',
+          700: '#5349C7',
+          800: '#443BA6',
+          900: '#393285',
+          950: '#1E1A4A',
+          DEFAULT: '#635BDB',
+        },
+        secondary: {
+          50: '#F5F3FF',
+          100: '#EDE9FE',
+          300: '#C4B5FD',
+          400: '#A78BFA',
+          500: '#8B5CF6',
+          600: '#7C3AED',
+          700: '#6D28D9',
+          950: '#261447',
+          DEFAULT: '#8B5CF6',
+        },
+        accent: {
+          DEFAULT: '#A78BFA',
+          soft: '#DDD6FE',
+        },
+        surface: '#FFFFFF',
+        canvas: '#F7F7FC',
+        ink: '#17172B',
+        muted: '#77778E',
+        dark: {
+          canvas: '#0D0F1A',
+          surface: '#171A2B',
+          elevated: '#20243A',
+          primary: '#9B8CFF',
+          secondary: '#B39CFF',
+          accent: '#C4B5FD',
+          ink: '#F4F3FF',
+          muted: '#A2A1B8',
+          success: '#4ADE80',
+          warning: '#FBBF24',
+          danger: '#FB7185',
+        },
+        semantic: {
+          success: '#16A34A',
+          warning: '#F59E0B',
+          danger: '#EF4444',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+      },
+      boxShadow: {
+        soft: '0 4px 20px -4px rgba(23, 23, 43, 0.05), 0 1px 3px rgba(23, 23, 43, 0.03)',
+        card: '0 10px 30px -10px rgba(99, 91, 219, 0.09), 0 4px 12px -4px rgba(23, 23, 43, 0.05)',
+        float: '0 20px 45px -15px rgba(99, 91, 219, 0.18), 0 8px 20px -8px rgba(23, 23, 43, 0.08)',
+        elevated: '0 24px 48px -12px rgba(23, 23, 43, 0.16), 0 12px 24px -10px rgba(99, 91, 219, 0.12)',
+        glow: '0 0 0 1px rgba(99, 91, 219, 0.18), 0 12px 30px -8px rgba(99, 91, 219, 0.28)',
+      },
+      backgroundImage: {
+        'brand-gradient': 'linear-gradient(135deg, #635BDB 0%, #8B5CF6 55%, #A78BFA 100%)',
+        'brand-subtle': 'linear-gradient(135deg, rgba(99,91,219,0.10) 0%, rgba(139,92,246,0.08) 100%)',
+      },
+    },
+  },
+  plugins: [],
+};
